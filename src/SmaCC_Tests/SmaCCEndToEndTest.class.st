@@ -814,7 +814,7 @@ SmaCCEndToEndTest >> testCompileIntoNewPackage [
 			<whitespace> : \s+;
 			File : <int>+;'.
 	compiler compileInto: 'Test123Scanner' andParser: 'Test123Parser'.
-	self assert: #Test123Parser asClass package name equals: 'Test123-Package321' ]
+	self assert: #Test123Parser asClass package name equals: #'Test123-Package321' ]
 		ensure: [ Smalltalk globals
 				at: #Test123Parser
 				ifPresent: [ :class | 
@@ -2678,7 +2678,7 @@ SmaCCEndToEndTest >> testRemoveVariablesFromNodes [
 	class := #FooIfNode asClass.
 	self
 		assert: class instVarNames asSortedCollection asArray
-		equals: #('condition' 'else' 'elseValue' 'if' 'then' 'thenValue').
+		equals: #(condition else elseValue if then thenValue).
 
 	(parserCompiler := SmaCCGrammarCompiler new) codeGenerator
 		defaultCategory: self class category.
@@ -2692,7 +2692,7 @@ SmaCCEndToEndTest >> testRemoveVariablesFromNodes [
 	class := #FooIfNode asClass.
 	self
 		assert: class instVarNames asSortedCollection asArray
-		equals: #('condition' 'if' 'then' 'thenValue')
+		equals: #(condition if then thenValue)
 ]
 
 { #category : 'public' }
