@@ -76,7 +76,7 @@ SmaCCErrorNode >> doesNotUnderstand: aMessage [
 				ifAbsentPut: [ OrderedCollection new ] ].
 	aMessage arguments size = 1
 		ifTrue: [ ^ (self attributeNamed: #nodeProperties ifAbsentPut: [ Dictionary new ])
-				at: aMessage selector allButLast
+				at: aMessage selector allButLast asSymbol
 				ifAbsentPut: [ aMessage arguments first ] ].
 	super doesNotUnderstand: aMessage
 ]

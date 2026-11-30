@@ -1068,8 +1068,8 @@ SmaCCSmalltalkCodeGenerator >> removeUnnecessaryClassChanges [
 			variables addAll: each instanceVariableNames.
 			existingVariables := each changeClass instVarNames.
 			(existingVariables size = variables size
-				and: [ existingVariables asSortedCollection asArray
-						= variables asSortedCollection asArray ])
+				and: [ (existingVariables collect: #asString) asSortedCollection asArray
+						= (variables collect: #asString) asSortedCollection asArray ])
 				ifTrue: [ self removeChange: each.
 					addVars do: [ :change | self removeChange: change ] ] ]
 ]
